@@ -110,6 +110,37 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 .excavation-hero .hero-content{z-index:2}
 @media(max-width:700px){.excavation-hero .hero-endcard{align-items:flex-end;justify-content:center;padding:0 24px 76px}.excavation-hero .hero-endcard img{max-width:52%;max-height:38%;margin-right:0}}
 @media(prefers-reduced-motion:reduce){.excavation-hero .hero-endcard,.excavation-hero .hero-endcard img{transition:none}}
+/* Laptops (701-1599px): header and hero title start on the same edge as the 1240px content */
+@media(min-width:701px) and (max-width:1599px){
+.site-h{padding-left:max(5vw,calc((100% - 1240px)/2))!important;padding-right:max(5vw,calc((100% - 1240px)/2))!important}
+.excavation-hero .hero-content{left:max(5vw,calc((100% - 1240px)/2))}
+.excavation-hero .hero-footer{right:max(5vw,calc((100% - 1240px)/2))}
+}
+/* Wide screens: header, hero and every section share one 1440px column */
+@media(min-width:1600px){
+[style*="max-width:1240px"]{max-width:1440px!important}
+.site-h{padding-left:calc((100% - 1440px)/2)!important;padding-right:calc((100% - 1440px)/2)!important}
+.excavation-hero .hero-content{left:calc((100% - 1440px)/2)}
+.excavation-hero .hero-footer{right:calc((100% - 1440px)/2)}
+.excavation-hero .hero-endcard{padding-right:calc((100% - 1440px)/2)}
+}
+/* Phones: video in its own 4:3 window framed on the machines, title below on black */
+@media(max-width:700px){
+.excavation-hero{aspect-ratio:auto!important;min-height:0!important;max-height:none!important;height:auto!important;display:flex;flex-direction:column;background:#000}
+.excavation-hero .hero-video{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/3;object-position:55% 50%!important;flex:none}
+.excavation-hero .hero-shade{inset:0 0 auto 0!important;height:75vw;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 30%)!important}
+.excavation-hero .hero-endcard{inset:0 0 auto 0!important;height:75vw;align-items:center!important;justify-content:center!important;padding:0!important}
+.excavation-hero .hero-endcard img{max-height:82%!important;max-width:72%!important;margin:0!important}
+.excavation-hero .hero-content{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:auto!important;max-width:none!important;padding:22px 20px 30px}
+.excavation-hero .hero-footer{top:calc(75vw - 56px)!important;bottom:auto!important;right:12px!important;left:auto!important}
+/* "What we do" and "We also do": two square cards per row */
+.svc-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.svc-grid>.svc{aspect-ratio:1/1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px!important}
+.svc-grid>.svc svg{width:46px;height:46px;flex:none}
+.svc-grid>.svc h3{font-size:20px!important;line-height:1.1!important;margin:10px 0 0!important}
+.svc-grid>.svc p{display:none}
+.svc-grid>.svc:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:auto;min-height:128px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "GeneralContractor", "name": "Creasman Excavation & Hydroseeding", "url": "https://creasmanexcavation.net/", "logo": "https://creasmanexcavation.net/assets/logo-original.jpg", "image": "https://creasmanexcavation.net/assets/hero-poster.jpg", "telephone": "+1-423-618-3172", "email": "ThomasCreasman32101@icloud.com", "address": {"@type": "PostalAddress", "addressLocality": "Decatur", "addressRegion": "TN", "addressCountry": "US"}, "areaServed": ["Meigs County, TN", "McMinn County, TN", "Monroe County, TN", "Loudon County, TN", "Rhea County, TN", "Bradley County, TN", "Roane County, TN", "Knox County, TN", "Hamilton County, TN"], "openingHours": "Mo-Su 00:00-23:59", "sameAs": ["https://www.facebook.com/profile.php?id=61575655875771"], "description": "Full-service excavation company: land clearing, site prep, grading, septic installs, foundations, basements, ponds, utilities and hydroseeding."}</script>
 </head>
@@ -176,7 +207,7 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 <p style="max-width:56ch;margin:12px 0 0">Need one piece of the job or all of it? Every project is quoted on its own, after we have looked at your land.</p></div>
 <a class="b2" href="/services">All services</a>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="svc-grid" style="display:flex;flex-wrap:wrap;gap:20px">
 <a href="/services#clearing" class="svc" style="flex:1 1 270px;min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5 8h3l-4 6h12l-4-6h3z"></path><path d="M12 17v4"></path></svg><h3 style="font-size:26px;margin:12px 0 6px">Land clearing</h3><p style="margin:0;font-size:16px">Lots, pastures, overgrown acreage, brush cutting and fence lines.</p></a>
 <a href="/services#siteprep" class="svc" style="flex:1 1 270px;min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"></path><path d="M5 20V10l7-5 7 5v10"></path><path d="M10 20v-5h4v5"></path></svg><h3 style="font-size:26px;margin:12px 0 6px">Site prep</h3><p style="margin:0;font-size:16px">Start-to-finish prep for new homes, mobile home pads, shops and barns.</p></a>
 <a href="/services#grading" class="svc" style="flex:1 1 270px;min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-6 8-6 12-2s5 2 6 0"></path><path d="M3 21h18"></path></svg><h3 style="font-size:26px;margin:12px 0 6px">Grading and drainage</h3><p style="margin:0;font-size:16px">Rough and final grade, drainage solutions, driveways and level yards.</p></a>
@@ -187,7 +218,7 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 <a href="/services#hydroseeding" class="svc" style="flex:1 1 270px;min-width:0;background:#E7F1DC;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3F7322" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1-4 2-6 4-8M12 20c0-4 0-7 0-10M20 20c-1-4-2-6-4-8"></path><path d="M12 6l0-3M8 7l-2-2M16 7l2-2"></path></svg><h3 style="font-size:26px;margin:12px 0 6px">Hydroseeding</h3><p style="margin:0;font-size:16px">Seed, mulch and fertilizer sprayed on in one pass for a lawn that takes.</p></a>
 </div>
 <h3 style="font-size:28px;margin:40px 0 16px">We also do</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px">
+<div class="svc-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px">
 <a href="/services#crossings" class="svc" style="min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"></path><path d="M4 12h16"></path><path d="M9 12a3 3 0 0 1 6 0"></path></svg><h3 style="font-size:24px;line-height:1.1;margin:12px 0 8px">Creek crossings</h3><p style="margin:0;font-size:16px">Culverts set and crossings built up to hold through high water.</p></a>
 <a href="/services#demolition" class="svc" style="min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><path d="M6 20V11l5-4 5 4v9"></path><path d="M14 4l6 6"></path><path d="M17 3l3 3"></path></svg><h3 style="font-size:24px;line-height:1.1;margin:12px 0 8px">Demolition</h3><p style="margin:0;font-size:16px">Old houses, barns, sheds and slabs torn down and hauled off.</p></a>
 <a href="/services#clearing" class="svc" style="min-width:0;background:#fff;border-radius:10px;padding:24px;text-decoration:none;color:#17150F;outline:2px solid #E8751A;outline-offset:-2px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B5602E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c1-5 2-8 4-11"></path><path d="M12 20V9"></path><path d="M19 20c-1-5-2-8-4-11"></path><path d="M3 6l18 3"></path></svg><h3 style="font-size:24px;line-height:1.1;margin:12px 0 8px">Brush cutting</h3><p style="margin:0;font-size:16px">Overgrown fields and fence rows cut back to clean ground.</p></a>

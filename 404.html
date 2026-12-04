@@ -69,6 +69,20 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 .excavation-hero .pause:hover{transform:scale(1.06);background:#E8751A!important;color:#17150F!important}
 }
 @media(prefers-reduced-motion:reduce){.b1,.b2,.b3,button{transition:background-color .18s ease,color .18s ease}.b1:hover,.b2:hover,.b3:hover,button:hover{transform:none!important}}
+/* Laptops (701-1599px): header and hero title start on the same edge as the 1240px content */
+@media(min-width:701px) and (max-width:1599px){
+.site-h{padding-left:max(5vw,calc((100% - 1240px)/2))!important;padding-right:max(5vw,calc((100% - 1240px)/2))!important}
+.excavation-hero .hero-content{left:max(5vw,calc((100% - 1240px)/2))}
+.excavation-hero .hero-footer{right:max(5vw,calc((100% - 1240px)/2))}
+}
+/* Wide screens: header, hero and every section share one 1440px column */
+@media(min-width:1600px){
+[style*="max-width:1240px"]{max-width:1440px!important}
+.site-h{padding-left:calc((100% - 1440px)/2)!important;padding-right:calc((100% - 1440px)/2)!important}
+.excavation-hero .hero-content{left:calc((100% - 1440px)/2)}
+.excavation-hero .hero-footer{right:calc((100% - 1440px)/2)}
+.excavation-hero .hero-endcard{padding-right:calc((100% - 1440px)/2)}
+}
 </style>
 </head>
 <body>
