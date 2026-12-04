@@ -3,7 +3,7 @@
   'use strict';
   var PHONE = '(423) 618-3172';
 
-  /* ---------- Hero video: plays once, then fades to the logo; pause / replay button ---------- */
+  /* ---------- Hero video: loops; after the first play-through it dims and the logo fades in over it ---------- */
   var video = document.querySelector('.hero-video');
   var hero = document.querySelector('.excavation-hero');
   var pauseBtn = document.querySelector('.excavation-hero .pause');
@@ -19,29 +19,17 @@
       if (p && p.catch) p.catch(function () { label('Play video', true); });
       label('Pause video', false);
     };
-    // Start the fade ~1.8s before the end so the machine is never seen stopping
-    var endCard = function () {
-      if (hero && !hero.classList.contains('is-ended')) hero.classList.add('is-ended');
-      label('Replay video', true);
-    };
+    // Start dimming ~1.8s before the first loop ends, so the cut back to the start happens behind the dark layer
     video.addEventListener('timeupdate', function () {
-      if (video.duration && video.currentTime >= video.duration - 1.8) endCard();
+      if (hero && !hero.classList.contains('is-ended') && video.duration && video.currentTime >= video.duration - 1.8) {
+        hero.classList.add('is-ended');
+      }
     });
-    video.addEventListener('ended', endCard);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { video.removeAttribute('autoplay'); video.pause(); label('Play video', true); } else { play(); }
     if (pauseBtn) {
       pauseBtn.addEventListener('click', function () {
-        if (hero && hero.classList.contains('is-ended')) {
-          hero.classList.remove('is-ended');
-          video.currentTime = 0;
-          play();
-        } else if (video.paused) {
-          play();
-        } else {
-          video.pause();
-          label('Play video', true);
-        }
+        if (video.paused) { play(); } else { video.pause(); label('Play video', true); }
       });
     }
   }

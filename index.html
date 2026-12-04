@@ -102,8 +102,8 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 .excavation-hero .pause:hover{transform:scale(1.06);background:#E8751A!important;color:#17150F!important}
 }
 @media(prefers-reduced-motion:reduce){.b1,.b2,.b3,button{transition:background-color .18s ease,color .18s ease}.b1:hover,.b2:hover,.b3:hover,button:hover{transform:none!important}}
-/* End of video: fade to black, then fade the logo in (text stays) */
-.excavation-hero .hero-endcard{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding:24px clamp(24px,7vw,120px);background:#000;opacity:0;pointer-events:none;transition:opacity 1.4s ease}
+/* After the first play: dim the still-looping video to 70% black and fade the logo in over it (text stays) */
+.excavation-hero .hero-endcard{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding:24px clamp(24px,7vw,120px);background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity 1.4s ease}
 .excavation-hero .hero-endcard img{display:block;width:auto;height:auto;max-height:66%;max-width:34%;margin-right:4vw;opacity:0;transform:scale(.96);transition:opacity 1.2s ease 1.3s,transform 1.6s ease 1.3s}
 .excavation-hero.is-ended .hero-endcard{opacity:1}
 .excavation-hero.is-ended .hero-endcard img{opacity:1;transform:none}
@@ -133,9 +133,9 @@ button[aria-pressed="true"]:hover{transform:scale(1.06);box-shadow:0 6px 14px rg
 </header>
 
 <section class="excavation-hero" aria-label="Creasman Excavation and Hydroseeding">
-<video class="hero-video" src="/assets/hero.mp4" poster="/assets/hero-poster.jpg" autoplay="" muted="" playsinline="" preload="auto" aria-hidden="true"></video>
+<video class="hero-video" src="/assets/hero.mp4" poster="/assets/hero-poster.jpg" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true"></video>
 <div class="hero-shade" aria-hidden="true"></div>
-<div class="hero-endcard" aria-hidden="true"><img src="/assets/logo-original.jpg" alt=""></div>
+<div class="hero-endcard" aria-hidden="true"><img src="/assets/logo-original-clear.png" alt=""></div>
 <div class="hero-content"><h1 class="company-name"><span class="company-main">Creasman</span><span class="company-main">Excavation</span><span class="company-extension">and Hydroseeding</span></h1><p class="tagline">Built from the <span>ground up.</span></p><div class="line"></div><ul class="services" aria-label="Services"><li>Site Prep</li><li>Clearing</li><li>Grading</li><li>Septic Installs</li><li>Foundations</li><li>Basements</li><li>Ponds</li><li>Utilities</li><li>Hydroseeding</li></ul></div>
 <div class="hero-footer"><button class="pause" type="button" aria-pressed="false">Pause video</button></div>
 </section>
