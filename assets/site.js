@@ -217,3 +217,36 @@
     });
   }
 })();
+
+/* Before/after sliders: handle right shows more "before", left shows more "after" */
+(function () {
+  document.querySelectorAll('.ba-range').forEach(function (r) {
+    var box = r.closest('.ba');
+    var tags = box.querySelectorAll('.ba-tag');
+    function set() {
+      var v = +r.value;
+      box.style.setProperty('--pos', v + '%');
+      // Hide a label once its photo is mostly covered
+      if (tags[0]) tags[0].style.opacity = v < 22 ? 0 : 1;
+      if (tags[1]) tags[1].style.opacity = v > 78 ? 0 : 1;
+    }
+    r.addEventListener('input', set);
+    // Pointer drag anywhere on the photo (works the same on touch and mouse)
+    var dragging = false;
+    function fromX(e) {
+      var rect = box.getBoundingClientRect();
+      var v = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+      r.value = Math.max(0, Math.min(100, v));
+      set();
+    }
+    r.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); dragging = true; fromX(e);
+      if (r.setPointerCapture) r.setPointerCapture(e.pointerId);
+    });
+    r.addEventListener('pointermove', function (e) { if (dragging) fromX(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
+      r.addEventListener(t, function () { dragging = false; });
+    });
+    set();
+  });
+})();
