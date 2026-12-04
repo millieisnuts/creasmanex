@@ -1,0 +1,7 @@
+{
+  "name": "creasman-excavation-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Creasman Excavation & Hydroseeding (static pages + one Vercel function for the quote form).",
+  "engines": { "node": ">=18" }
+}
