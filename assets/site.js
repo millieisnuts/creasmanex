@@ -218,35 +218,49 @@
   }
 })();
 
-/* Before/after sliders: handle right shows more "before", left shows more "after" */
+/* Before/after sliders: handle right shows more "before", left shows more "after".
+   Dragging is handled on the photo itself; the hidden range input is kept for keyboard users. */
 (function () {
-  document.querySelectorAll('.ba-range').forEach(function (r) {
-    var box = r.closest('.ba');
+  document.querySelectorAll('.ba').forEach(function (box) {
+    var r = box.querySelector('.ba-range');
     var tags = box.querySelectorAll('.ba-tag');
-    function set() {
-      var v = +r.value;
-      box.style.setProperty('--pos', v + '%');
+    var pos = 50;
+    function set(v) {
+      pos = Math.max(0, Math.min(100, Math.round(v)));
+      box.style.setProperty('--pos', pos + '%');
+      if (r) r.value = pos;
       // Hide a label once its photo is mostly covered
-      if (tags[0]) tags[0].style.opacity = v < 22 ? 0 : 1;
-      if (tags[1]) tags[1].style.opacity = v > 78 ? 0 : 1;
+      if (tags[0]) tags[0].style.opacity = pos < 22 ? 0 : 1;
+      if (tags[1]) tags[1].style.opacity = pos > 78 ? 0 : 1;
     }
-    r.addEventListener('input', set);
-    // Pointer drag anywhere on the photo (works the same on touch and mouse)
-    var dragging = false;
-    function fromX(e) {
+    function fromX(x) {
       var rect = box.getBoundingClientRect();
-      var v = Math.round(((e.clientX - rect.left) / rect.width) * 100);
-      r.value = Math.max(0, Math.min(100, v));
-      set();
+      if (rect.width) set(((x - rect.left) / rect.width) * 100);
     }
-    r.addEventListener('pointerdown', function (e) {
-      e.preventDefault(); dragging = true; fromX(e);
-      if (r.setPointerCapture) r.setPointerCapture(e.pointerId);
-    });
-    r.addEventListener('pointermove', function (e) { if (dragging) fromX(e); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
-      r.addEventListener(t, function () { dragging = false; });
-    });
-    set();
+    if (r) r.addEventListener('input', function () { set(+r.value); });
+
+    if (window.PointerEvent) {
+      var dragging = false;
+      box.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return;
+        dragging = true; fromX(e.clientX);
+        try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      box.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
+        box.addEventListener(t, function () { dragging = false; });
+      });
+    } else {
+      // Older phones without pointer events
+      box.addEventListener('touchstart', function (e) { fromX(e.touches[0].clientX); }, { passive: true });
+      box.addEventListener('touchmove', function (e) { fromX(e.touches[0].clientX); }, { passive: true });
+      box.addEventListener('mousedown', function (e) {
+        fromX(e.clientX);
+        function mv(ev) { fromX(ev.clientX); }
+        function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); }
+        document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+      });
+    }
+    set(50);
   });
 })();
